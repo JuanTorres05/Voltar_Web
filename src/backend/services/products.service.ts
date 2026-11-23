@@ -18,17 +18,80 @@ export interface ProductFilters {
 // =====================================================================
 const MOCK_PRODUCTS: Product[] = [
   {
-    id: 'mock-01',
-    name: 'Oversize "Raw" Tee',
-    description: 'Camiseta oversize de 220gsm. Algodón premium con corte crudo en la parte inferior. Hecha para la calle, no para reglas.',
-    price: 35.00,
+    id: 'voltar-tee-01',
+    name: 'VØLTAR "SOARS" Tee — Burgundy',
+    description: 'Camiseta boxy fit 220gsm en tono vinotinto. Logo VØLTAR en pecho y gráfico guerrero alado SOARS en espalda con estampado DTG de alta densidad.',
+    price: 45.00,
     category: 'Camisetas',
-    images: [
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop'
-    ],
-    sizes: ['M', 'L', 'XL', 'XXL'],
-    colors: ['Black', 'White'],
+    images: ['/camisetas/soars-burgundy.jpg'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Red'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-02',
+    name: 'VØLTAR "CURSE" Tee — Burgundy',
+    description: 'Camiseta boxy fit 220gsm color vinotinto. Tipografía VØLTAR frontal y arte oscuro "Curse" en espalda con acabado serigráfico de alto contraste.',
+    price: 45.00,
+    category: 'Camisetas',
+    images: ['/camisetas/curse-burgundy.jpg'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Red'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-03',
+    name: 'Tee "Ni Chimba de Tristeza" — Cream',
+    description: 'Camiseta oversize 220gsm tono crema hueso. Ilustración urbana y lettering "Ni chimba de tristeza — A reír que nacimos llorando?" en espalda.',
+    price: 42.00,
+    category: 'Camisetas',
+    images: ['/camisetas/ni-chimba-cream.jpg'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['White'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-04',
+    name: 'Tee "Solo El Amor Podrá Salvarnos" — Cream',
+    description: 'Camiseta oversize 220gsm en algodón crema. Tipografía graffiti dripping en rojo intenso en espalda.',
+    price: 42.00,
+    category: 'Camisetas',
+    images: ['/camisetas/solo-el-amor-cream.jpg'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['White'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-05',
+    name: 'Tee "Ni Perdón Ni Olvido" — Cream',
+    description: 'Camiseta boxy 220gsm tono hueso. Arte brutalista de alto contraste en tinta negra profunda en espalda.',
+    price: 42.00,
+    category: 'Camisetas',
+    images: ['/camisetas/ni-perdon-ni-olvido-cream.jpg'],
+    sizes: ['M', 'L', 'XL'],
+    colors: ['White'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-06',
+    name: 'Vintage Washed "El Diez" Tee — Black',
+    description: 'Camiseta negro lavado efecto vintage 240gsm. Estampado full color DTG frontal de alta definición.',
+    price: 48.00,
+    category: 'Camisetas',
+    images: ['/camisetas/el-diez-black.jpg'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Black'],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'voltar-tee-07',
+    name: 'Vintage Washed "The Wall / Prism" Tee — Black',
+    description: 'Camiseta negro carbón lavado 240gsm. Gráfico psicodélico multicolor en espalda inspirado en rock clásico.',
+    price: 48.00,
+    category: 'Camisetas',
+    images: ['/camisetas/pink-floyd-black.jpg'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Black'],
     created_at: new Date().toISOString()
   },
   {
@@ -46,19 +109,6 @@ const MOCK_PRODUCTS: Product[] = [
     created_at: new Date().toISOString()
   },
   {
-    id: 'mock-03',
-    name: 'Acid Wash Drop',
-    description: 'Tratamiento de lavado ácido intenso. Cada pieza es única. Fit holgado y cuello ancho.',
-    price: 42.00,
-    category: 'Camisetas',
-    images: [
-      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop'
-    ],
-    sizes: ['M', 'L', 'XL'],
-    colors: ['Gray'],
-    created_at: new Date().toISOString()
-  },
-  {
     id: 'mock-04',
     name: 'Distressed Beanie',
     description: 'Gorro beanie corto con detalles rasgados a mano y etiqueta de goma VOLTAR inyectada.',
@@ -69,19 +119,6 @@ const MOCK_PRODUCTS: Product[] = [
     ],
     sizes: ['One Size'],
     colors: ['Black', 'Red'],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'mock-05',
-    name: 'Heavy Puffer Black',
-    description: 'No vas a pasar frío. Puffer ultra pesada color negro mate. Cierres impermeables.',
-    price: 110.00,
-    category: 'Camisetas', // Ubicada aquí a modo de Tops
-    images: [
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop'
-    ],
-    sizes: ['M', 'L'],
-    colors: ['Black'],
     created_at: new Date().toISOString()
   },
   {

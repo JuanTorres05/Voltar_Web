@@ -30,7 +30,7 @@ const gridStagger = {
 };
 
 const DROPS = [
-  { code: '01', slug: 'Camisetas',  label: 'CAMISETAS',  spec: '220GSM // BOXY FIT',   tag: '[ DROP-01 ]', img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop' },
+  { code: '01', slug: 'Camisetas',  label: 'CAMISETAS',  spec: '220GSM // BOXY FIT',   tag: '[ DROP-01 ]', img: '/camisetas/soars-burgundy.jpg' },
   { code: '02', slug: 'Pantalones', label: 'PANTALONES', spec: 'RIPSTOP // 6 POCKETS', tag: '[ DROP-02 ]', img: 'https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=800&auto=format&fit=crop' },
   { code: '03', slug: 'Accesorios', label: 'ACCESORIOS', spec: 'HEADWEAR // HARDWARE', tag: '[ DROP-03 ]', img: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?q=80&w=800&auto=format&fit=crop' },
   { code: '04', slug: 'Zapatos',    label: 'ZAPATOS',    spec: 'CHUNKY // PROTO-V1',   tag: '[ PRONTO ]',  img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=800&auto=format&fit=crop' },
