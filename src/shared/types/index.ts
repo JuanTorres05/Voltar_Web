@@ -56,6 +56,34 @@ export interface CartItem {
   size?: string;
   color?: string;
   quantity: number;
+  customDetails?: string;
+}
+
+// Tipos para el Custom Lab (Estudio de Personalización)
+export type CustomSide = 'front' | 'back';
+export type CustomLayerType = 'image' | 'text';
+export type CustomFontId = 'display' | 'mono' | 'sans';
+export type CustomGarmentFitId = 'oversize' | 'boxy' | 'regular' | 'slim';
+
+export interface CustomLayer {
+  id: string;
+  type: CustomLayerType;
+  side: CustomSide;
+  label: string;
+  x: number;        // 0 - 100 (% dentro del área de impresión)
+  y: number;        // 0 - 100 (% dentro del área de impresión)
+  scale: number;    // 25 - 180 (%)
+  rotation: number; // -180 - 180 (deg)
+  opacity: number;  // 20 - 100 (%)
+  imageUrl?: string;
+  artistMeta?: {
+    artist: string;
+    title: string;
+    royaltyUsd: number;
+  } | null;
+  text?: string;
+  fontId?: CustomFontId;
+  textColor?: string;
 }
 
 // Tipos para Galería Urbana & Artistas Emergentes

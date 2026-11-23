@@ -98,6 +98,11 @@ export default function CartDrawer() {
                           </div>
                         )}
                       </div>
+                      {item.customDetails && (
+                        <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-volt/90">
+                          {item.customDetails}
+                        </p>
+                      )}
                     </div>
 
                     {/* Actions */}
