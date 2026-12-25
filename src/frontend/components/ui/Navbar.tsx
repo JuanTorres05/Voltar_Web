@@ -44,9 +44,9 @@ function NavbarContent() {
               <span className="inline-block h-1.5 w-1.5 bg-terminal" />
               SYS: ONLINE
             </span>
-            <span>///</span>
+            <span>{'///'}</span>
             <span>UNIT: VØLTAR-CORE</span>
-            <span>///</span>
+            <span>{'///'}</span>
             <span>REV 2.6</span>
           </div>
           <div>ARCHIVO URBANO &amp; TALLER DE ESTAMPADO ®</div>
@@ -108,11 +108,11 @@ function NavbarContent() {
 
           <button
             onClick={openCart}
-            className="flex h-9 items-center gap-2 border border-border-strong bg-surface px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-volt hover:bg-volt hover:text-white"
+            className="group flex h-9 items-center gap-2 border border-border-strong bg-surface px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-volt hover:bg-volt hover:text-white"
             aria-label="Carrito"
           >
             <span>BAG:</span>
-            <span className="text-volt group-hover:text-white">{itemCount}</span>
+            <span className="text-volt transition-colors group-hover:text-white">{itemCount}</span>
           </button>
 
           <button

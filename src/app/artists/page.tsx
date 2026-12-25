@@ -112,7 +112,7 @@ export default function ArtistsGalleryPage() {
                   <div className="mb-2 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.1em]">
                     <span className="tag-volt">ART-0{artistIdx + 1}</span>
                     <span className="text-muted-fg">{artist.crew}</span>
-                    <span className="text-border-strong">///</span>
+                    <span className="text-border-strong">{'///'}</span>
                     <span className="text-muted-fg">{artist.city}</span>
                   </div>
                   <h2 className="font-display text-4xl uppercase tracking-[-0.03em] text-foreground sm:text-5xl">
@@ -158,7 +158,7 @@ export default function ArtistsGalleryPage() {
                     {/* Top telemetry bar */}
                     <div className="flex items-center justify-between border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
                       <span className="text-muted-fg">
-                        {artist.tag} // 0{idx + 1}
+                        {artist.tag} {'//'} 0{idx + 1}
                       </span>
                       <span className="text-volt">+{work.royalty_usd} USD ARTISTA</span>
                     </div>
@@ -305,7 +305,7 @@ export default function ArtistsGalleryPage() {
                       </div>
 
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-volt">
-                        CREW: {selectedArtist.crew} // {selectedArtist.style}
+                        CREW: {selectedArtist.crew} {'//'} {selectedArtist.style}
                       </p>
 
                       <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted-fg">

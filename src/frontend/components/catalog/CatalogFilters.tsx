@@ -7,12 +7,12 @@ import { X, Filter } from 'lucide-react';
 const CATEGORIES = ['Camisetas', 'Pantalones', 'Accesorios', 'Zapatos'];
 const SIZES      = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const COLORS     = [
-  { name: 'Black',  hex: '#000000' },
-  { name: 'White',  hex: '#FFFFFF' },
-  { name: 'Red',    hex: '#FF2020' },
-  { name: 'Blue',   hex: '#1D4ED8' },
-  { name: 'Green',  hex: '#15803D' },
-  { name: 'Gray',   hex: '#6B7280' },
+  { name: 'Black',  label: 'Negro',  hex: '#111111' },
+  { name: 'White',  label: 'Blanco', hex: '#F5F5F0' },
+  { name: 'Red',    label: 'Rojo',   hex: '#E61919' },
+  { name: 'Blue',   label: 'Azul',   hex: '#1D4ED8' },
+  { name: 'Green',  label: 'Verde',  hex: '#15803D' },
+  { name: 'Gray',   label: 'Gris',   hex: '#6B7280' },
 ];
 
 export default function CatalogFilters() {
@@ -86,9 +86,9 @@ export default function CatalogFilters() {
                 <button
                   key={c}
                   onClick={() => set('category', c)}
-                  className={`flex w-full items-center justify-between px-3 py-2 text-sm font-semibold transition-all ${
+                  className={`flex w-full items-center justify-between px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
                     cat === c
-                      ? 'bg-volt text-black'
+                      ? 'bg-volt text-white'
                       : 'text-muted-fg hover:bg-surface hover:text-foreground'
                   }`}
                 >
@@ -107,10 +107,10 @@ export default function CatalogFilters() {
                 <button
                   key={s}
                   onClick={() => set('size', s)}
-                  className={`py-2 text-xs font-black uppercase tracking-wider transition-all ${
+                  className={`py-2 font-mono text-xs font-black uppercase tracking-wider transition-all ${
                     size === s
-                      ? 'bg-volt text-black border-transparent'
-                      : 'border border-border text-muted-fg hover:border-volt hover:text-volt bg-surface'
+                      ? 'border border-volt bg-volt text-white'
+                      : 'border border-border bg-surface text-muted-fg hover:border-volt hover:text-volt'
                   }`}
                 >
                   {s}
@@ -123,21 +123,21 @@ export default function CatalogFilters() {
           <div>
             <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-fg">Color</p>
             <div className="grid grid-cols-3 gap-2">
-              {COLORS.map(({ name, hex }) => (
+              {COLORS.map(({ name, label, hex }) => (
                 <button
                   key={name}
                   onClick={() => set('color', name)}
-                  title={name}
-                  className={`flex flex-col items-center gap-1.5 p-2 transition-all border bg-surface ${
+                  title={label}
+                  className={`flex flex-col items-center gap-1.5 border bg-surface p-2 transition-all ${
                     color === name ? 'border-volt' : 'border-border hover:border-volt'
                   }`}
                 >
                   <div
-                    className="h-6 w-6"
-                    style={{ backgroundColor: hex, border: hex === '#FFFFFF' ? '1px solid #333' : 'none' }}
+                    className="h-6 w-6 border border-white/15"
+                    style={{ backgroundColor: hex, borderColor: hex === '#F5F5F0' ? '#404040' : undefined }}
                   />
-                  <span className={`text-[9px] font-bold uppercase tracking-wider ${color === name ? 'text-volt' : 'text-muted-fg'}`}>
-                    {name}
+                  <span className={`font-mono text-[9px] font-bold uppercase tracking-wider ${color === name ? 'text-volt' : 'text-muted-fg'}`}>
+                    {label}
                   </span>
                 </button>
               ))}

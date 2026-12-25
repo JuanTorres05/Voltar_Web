@@ -134,7 +134,7 @@ export default function HomePage() {
 
               <motion.div style={{ y: titleY }}>
                 <div className="hero-anim mb-6 flex flex-wrap items-center gap-3">
-                  <span className="tag-volt">UNIT // 2025</span>
+                  <span className="tag-volt">UNIT // 2026</span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-fg">
                     &lt; INDUSTRIAL STREETWEAR &gt;
                   </span>
@@ -184,7 +184,7 @@ export default function HomePage() {
                     className="flex items-center justify-between bg-background px-5 py-4 font-mono text-xs font-extrabold uppercase tracking-[0.08em] text-muted-fg transition-colors hover:bg-surface hover:text-foreground"
                   >
                     <span>[ TIENDA ]</span>
-                    <span>///</span>
+                    <span>{'///'}</span>
                   </Link>
                 </motion.div>
               </div>
@@ -241,7 +241,7 @@ export default function HomePage() {
                 key={`${i}-${item}`}
                 className="mx-6 font-mono text-xs font-bold uppercase tracking-[0.15em] text-foreground"
               >
-                {item} <span className="ml-6 text-volt">///</span>
+                {item} <span className="ml-6 text-volt">{'///'}</span>
               </span>
             ))
           )}
@@ -387,7 +387,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex justify-between border-b border-border pb-2">
                   <dt className="text-muted-fg">PRECIO BASE:</dt>
-                  <dd className="font-bold text-foreground">$45.00 USD</dd>
+                  <dd className="font-bold text-foreground">DESDE $38.00 USD</dd>
                 </div>
                 <div className="flex justify-between border-b border-border pb-2">
                   <dt className="text-muted-fg">REGALÍA ARTISTA:</dt>

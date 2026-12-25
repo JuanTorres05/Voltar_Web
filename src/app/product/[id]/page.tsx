@@ -9,9 +9,9 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const product = await getProductById(params.id);
-  if (!product) return { title: 'Producto no encontrado | VOLTAR' };
+  if (!product) return { title: 'Producto no encontrado' };
   return {
-    title: `${product.name.toUpperCase()} | VOLTAR`,
+    title: product.name.toUpperCase(),
     description: product.description,
   };
 }
@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
       {/* ── Volt separator ─────────────────────────── */}
       <div className="mt-10 border-t border-border bg-surface py-8 text-center">
         <p className="font-display text-2xl tracking-widest text-muted-fg">
-          VOLT<span className="text-volt">AR</span> — SIN LÍMITES
+          VØLT<span className="text-volt">AR</span> — SIN LÍMITES
         </p>
       </div>
     </div>

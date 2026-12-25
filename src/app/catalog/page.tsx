@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getProducts, ProductFilters } from '@/backend/services/products.service';
 import ProductCard from '@/frontend/components/catalog/ProductCard';
 import CatalogFilters from '@/frontend/components/catalog/CatalogFilters';
@@ -38,7 +39,9 @@ export default async function CatalogPage({
           {/* Sidebar de filtros - Desktop: Sticky, Mobile: Ocultable vía componente interno */}
           <aside className="w-full lg:w-64 shrink-0">
             <div className="lg:sticky lg:top-24">
-              <CatalogFilters />
+              <Suspense fallback={<div className="h-96 border border-border bg-card skeleton" />}>
+                <CatalogFilters />
+              </Suspense>
             </div>
           </aside>
 

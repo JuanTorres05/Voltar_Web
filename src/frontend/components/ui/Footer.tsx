@@ -9,10 +9,10 @@ const COLS = {
     { href: '/catalog?category=Pantalones',label: 'PANTALONES CARGO' },
   ],
   '[ SISTEMA ]': [
-    { href: '/catalog', label: 'CATÁLOGO COMPLETO' },
-    { href: '/admin',   label: 'PANEL DE CONTROL' },
-    { href: '#',        label: 'ESPECIFICACIONES DE TALLA' },
-    { href: '#',        label: 'PROTOCOLO DE ENVÍOS' },
+    { href: '/catalog',      label: 'CATÁLOGO COMPLETO' },
+    { href: '/admin',        label: 'PANEL DE CONTROL' },
+    { href: '/info#tallas',  label: 'ESPECIFICACIONES DE TALLA' },
+    { href: '/info#envios',  label: 'PROTOCOLO DE ENVÍOS' },
   ],
 };
 
@@ -57,7 +57,7 @@ export default function Footer() {
             <div className="mt-8 flex items-center gap-4">
               <div className="barcode-strip h-6 w-32 opacity-70" />
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted-fg">
-                ID // VLT-2025-RAW
+                ID // VLT-2026-RAW
               </span>
             </div>
           </div>

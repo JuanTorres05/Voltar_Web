@@ -57,7 +57,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Guardar en LocalStorage al cambiar items
   useEffect(() => {
     if (isMounted) {
-      localStorage.setItem('voltar-cart', JSON.stringify(items));
+      try {
+        localStorage.setItem('voltar-cart', JSON.stringify(items));
+      } catch (error) {
+        console.warn('No se pudo persistir el carrito en localStorage:', error);
+      }
     }
   }, [items, isMounted]);
 

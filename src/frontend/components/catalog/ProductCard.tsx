@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/shared/types';
+import { isLightColor, resolveColorHex, resolveColorLabel } from '@/shared/utils/colors';
 
 interface ProductCardProps {
   product: Product;
@@ -15,15 +16,15 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Image */}
       <div className="relative aspect-[4/5] overflow-hidden bg-surface">
         <Image
-          src={product.images?.[0] || 'https://via.placeholder.com/400x500/111111/C8FF00?text=VOLTAR'}
+          src={product.images?.[0] || '/images/voltar-logo.png'}
           alt={product.name}
           fill
           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
 
-        {/* Volt overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {/* Dark overlay on hover */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* Quick tag */}
         <div className="absolute left-3 top-3">
@@ -32,8 +33,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* CTA overlay */}
         <div className="absolute bottom-4 left-0 right-0 flex translate-y-4 justify-center opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="bg-volt px-5 py-2 text-xs font-black uppercase tracking-widest text-black">
-            Ver producto →
+          <span className="bg-volt px-5 py-2 font-mono text-xs font-extrabold uppercase tracking-widest text-white">
+            [ VER PRODUCTO → ]
           </span>
         </div>
       </div>
@@ -55,9 +56,11 @@ export default function ProductCard({ product }: ProductCardProps) {
               {product.colors.slice(0, 5).map((color, i) => (
                 <div
                   key={i}
-                  className="h-3 w-3 border border-border-strong"
-                  style={{ backgroundColor: color.toLowerCase() }}
-                  title={color}
+                  className={`h-3 w-3 border ${
+                    isLightColor(color) ? 'border-border-strong' : 'border-white/25'
+                  }`}
+                  style={{ backgroundColor: resolveColorHex(color) }}
+                  title={resolveColorLabel(color)}
                 />
               ))}
             </div>

@@ -53,6 +53,7 @@ export interface CartItem {
   name: string;
   price: number;
   image: string;
+  backImage?: string;
   size?: string;
   color?: string;
   quantity: number;
@@ -63,18 +64,26 @@ export interface CartItem {
 export type CustomSide = 'front' | 'back';
 export type CustomLayerType = 'image' | 'text';
 export type CustomFontId = 'display' | 'mono' | 'sans';
-export type CustomGarmentFitId = 'oversize' | 'boxy' | 'regular' | 'slim';
+export type CustomGarmentFitId = 'oversize' | 'boxy' | 'regular' | 'slim' | 'hoodie';
+export type CustomBlendMode = 'normal' | 'multiply' | 'screen';
+export type CustomBgRemoval = 'none' | 'white' | 'black';
 
 export interface CustomLayer {
   id: string;
   type: CustomLayerType;
   side: CustomSide;
   label: string;
-  x: number;        // 0 - 100 (% dentro del área de impresión)
-  y: number;        // 0 - 100 (% dentro del área de impresión)
-  scale: number;    // 25 - 180 (%)
+  x: number;        // 0 - 100 (% dentro del lienzo 500x600)
+  y: number;        // 0 - 100 (% dentro del lienzo 500x600)
+  scale: number;    // 20 - 260 (%)
   rotation: number; // -180 - 180 (deg)
   opacity: number;  // 20 - 100 (%)
+  visible?: boolean;
+  flipX?: boolean;
+  blendMode?: CustomBlendMode;
+  bgRemoval?: CustomBgRemoval;
+  bgTolerance?: number; // 20 - 150
+  monochrome?: boolean;
   imageUrl?: string;
   artistMeta?: {
     artist: string;
@@ -84,6 +93,9 @@ export interface CustomLayer {
   text?: string;
   fontId?: CustomFontId;
   textColor?: string;
+  letterSpacing?: number;
+  textAlign?: 'left' | 'center' | 'right';
+  textStroke?: boolean;
 }
 
 // Tipos para Galería Urbana & Artistas Emergentes

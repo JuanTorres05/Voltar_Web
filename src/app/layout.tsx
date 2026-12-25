@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   keywords: ["voltar", "streetwear", "brutalismo", "galeria urbana", "ropa personalizada"],
   openGraph: {
     type: "website",
-    locale: "es_MX",
+    locale: "es_CO",
     siteName: "VØLTAR",
     title: "VØLTAR — [ GALERÍA URBANA // STREETWEAR ]",
     description: "Archivo de arte urbano y taller de estampado.",

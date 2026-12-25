@@ -526,7 +526,7 @@ export default function AdminPage() {
                       <X className="h-3 w-3 text-white" />
                     </button>
                     {i === 0 && (
-                      <span className="absolute bottom-1 left-1 bg-volt px-1 text-[8px] font-black uppercase text-black">
+                      <span className="absolute bottom-1 left-1 bg-volt px-1 font-mono text-[8px] font-black uppercase text-white">
                         PORTADA
                       </span>
                     )}
@@ -549,9 +549,9 @@ export default function AdminPage() {
           <button
             type="submit"
             disabled={loading || success}
-            className="w-full bg-volt py-4 text-sm font-black uppercase tracking-widest text-black transition-all duration-150 hover:-translate-y-1 hover:shadow-volt disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
+            className="w-full bg-volt py-4 font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? 'SUBIENDO PRODUCTO...' : success ? '✓ CREADO' : 'CREAR PRODUCTO'}
+            {loading ? '[ SUBIENDO PRODUCTO... ]' : success ? '[ ✓ CREADO ]' : '[ CREAR PRODUCTO >>> ]'}
           </button>
 
           <p className="mt-3 text-center text-[10px] text-muted-fg">
